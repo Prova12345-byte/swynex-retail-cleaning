@@ -1,0 +1,135 @@
+# SWYNEX Technologies – Data Cleaning Quality Log
+
+## 1. Project Overview
+
+**Project:** Retail Sales Data Cleaning and Preparation  
+**Tools:** Python 3, pandas, NumPy, openpyxl  
+**Input dataset:** retail-sales-raw.csv  
+**Original records:** 525  
+**Original fields:** 8  
+
+The purpose of this project was to inspect, clean, validate, and prepare a synthetic retail sales dataset for analysis while preserving the original raw data.
+
+## 2. Initial Data Quality Assessment
+
+The initial inspection identified the following issues:
+
+| Quality issue | Initial findings |
+|---|---:|
+| Original records | 525 |
+| Exact duplicate rows | 25 |
+| Invalid dates | 12 |
+| Missing unit prices | 10 |
+| Category values with surrounding whitespace | 9 |
+| Lowercase category labels | 9 |
+| Invalid quantity values | 0 |
+| Invalid unit cost values | 0 |
+
+## 3. Data Cleaning Operations
+
+The following operations were performed:
+
+1. Loaded the original CSV using pandas while preserving source values as text.
+2. Identified and removed 25 exact duplicate copies, retaining the first occurrence.
+3. Parsed dates using the strict ISO format YYYY-MM-DD.
+4. Identified records containing invalid dates or missing unit prices.
+5. Quarantined affected records and documented the reason for exclusion.
+6. Standardized category labels by trimming whitespace and applying consistent capitalization.
+7. Converted numeric fields into appropriate numeric data types.
+8. Calculated revenue for non-returned transactions only.
+9. Preserved the original raw dataset unchanged.
+
+## 4. Record Reconciliation
+
+| Record classification | Count |
+|---|---:|
+| Original records | 525 |
+| Duplicate copies removed | 25 |
+| Deduplicated records | 500 |
+| Quarantined records | 17 |
+| Accepted records | 483 |
+
+**Reconciliation:**
+
+525 = 25 + 17 + 483
+
+All original records have been accounted for.
+
+## 5. Quarantine Summary
+
+| Quarantine reason | Records |
+|---|---:|
+| Invalid date | 9 |
+| Missing unit_price | 7 |
+| Invalid date and missing unit_price | 1 |
+| Total quarantined | 17 |
+
+Records with multiple quality issues were counted only once in the quarantine dataset.
+
+## 6. Revenue Calculation
+
+Revenue was calculated using quantity multiplied by unit price for non-returned transactions.
+
+| Metric | Result |
+|---|---:|
+| Accepted records | 483 |
+| Non-returned transactions | 444 |
+| Returned transactions | 39 |
+| Revenue calculations performed | 444 |
+| Total revenue | 699,180.00 |
+| Average transaction revenue | 1,574.73 |
+
+Returned transactions were excluded from revenue calculations, and their revenue values were left blank.
+
+## 7. Final Data Validation
+
+The final clean dataset was subjected to 10 validation checks.
+
+| Validation check | Result |
+|---|---|
+| Correct record count | PASS |
+| No exact duplicate rows | PASS |
+| No invalid dates | PASS |
+| No missing unit prices | PASS |
+| No missing quantities | PASS |
+| No missing unit costs | PASS |
+| Categories standardized | PASS |
+| Returned transactions have blank revenue | PASS |
+| Non-returned transactions have revenue | PASS |
+| Revenue calculation is correct | PASS |
+
+**Validation result: 10/10 checks passed.**
+
+## 8. Test Scenario Results
+
+| Test ID | Scenario | Result |
+|---|---|---|
+| T01 | Normal input | PASS |
+| T02 | Missing or empty input | PASS |
+| T03 | Constraint violation | PASS |
+
+- T01 verified the normal cleaning results and final dataset validation.
+- T02 verified that missing and empty input files were detected using the standalone input-validation test.
+- T03 verified that a simulated negative quantity was detected by the constraint-validation test.
+
+Note: T02 and T03 were standalone tests and did not execute the entire cleaning pipeline.
+
+## 9. Assumptions and Limitations
+
+- The dataset was treated as synthetic practice data.
+- Exact duplicate rows were identified using all original fields.
+- The first occurrence of each exact duplicate was retained.
+- Records with invalid dates or missing unit prices were quarantined.
+- Category labels were standardized without changing their underlying meaning.
+- The returned field was interpreted as 0 for non-returned and 1 for returned transactions, based on the observed values.
+- Negative quantity was used as an additional simulated constraint violation for testing.
+- Revenue represents non-returned transaction revenue, not net profit.
+- No external or production database was used.
+
+## 10. Final Outcome
+
+The cleaning process produced a validated dataset containing 483 accepted records, with 17 records quarantined and 25 duplicate copies removed.
+
+All 10 final data-quality validation checks passed. The required three test scenarios were also executed and recorded.
+
+**Project status: Data cleaning and validation completed.**
